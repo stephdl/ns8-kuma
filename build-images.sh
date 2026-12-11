@@ -17,7 +17,7 @@ reponame="kuma"
 kuma_image="docker.io/louislam/uptime-kuma:2.5.13"
 # Node.js 25+ no longer ships Corepack, install it from npm
 # renovate: datasource=npm packageName=corepack
-corepack_version=0.36.0
+corepack_version=0.37.0
 
 # Extract the upstream version from the image tag, to set it in the metadata
 kuma_upstream_version="${kuma_image##*:}"
