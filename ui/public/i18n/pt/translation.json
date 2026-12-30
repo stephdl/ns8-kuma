@@ -34,7 +34,7 @@
   },
   "settings": {
     "title": "Configurações",
-    "configure_instance": "Configurar {instância}",
+    "configure_instance": "Configurar {instance}",
     "save": "Gravar",
     "kuma_fqdn": "Nome de host do Uptime Kuma (FQDN)",
     "lets_encrypt": "Pedir certificado Let's Encrypt",

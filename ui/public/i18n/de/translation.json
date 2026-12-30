@@ -69,7 +69,7 @@
     "title": "Über"
   },
   "task": {
-    "cannot_create_task": "{task} kann nicht erstellt werden"
+    "cannot_create_task": "Aufgabe {action} kann nicht erstellt werden"
   },
   "action": {
     "get-status": "Status abfragen",

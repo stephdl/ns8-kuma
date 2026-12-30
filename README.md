@@ -1,5 +1,7 @@
 # ns8-kuma
 
+**English** · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Deutsch](README.de.md)
+
 [Uptime Kuma](https://github.com/louislam/uptime-kuma) for NethServer 8: a self-hosted monitoring tool
 for websites, ports, mail servers and certificates.
 
@@ -72,12 +74,15 @@ The backup saves `state/database.env`, the `kuma-data` volume and a `mariadb-dum
 (`state/kuma.sql`, taken by `module-dump-state` and removed after the backup). The `mariadb-data` volume itself
 is not saved. The backup fails with a clear message when the MariaDB container is not running.
 
-A restore loads the dump into a new MariaDB volume, then reconfigures the module with the saved host,
-Let's Encrypt and email settings. The administrator comes back with the database. A restore fails if the
+A restore loads the dump into a new MariaDB volume, then reconfigures the module with the saved host
+and email settings. The administrator comes back with the database. A restore fails if the
 backup has no dump.
 
 A clone copies the state and the volumes, then reconfigures the module the same way. The clone keeps the
 host name of the source: change it before using both instances.
+
+Let's Encrypt is always off after a clone, a move or a restore, because the DNS may still point to the
+other node. Turn it on again in the Settings page.
 
 ## Update
 
@@ -121,11 +126,8 @@ To run it against a test node, use the shared runner of ns8-github-actions:
 The UI is built with Vue 2, ns8-ui-lib 2 and yarn 4 (pinned in `ui/package.json`, enabled with corepack).
 `build-images.sh` builds it in a `node:26-slim` container, with corepack installed from npm.
 
-## UI translation
+## Translations
 
-Translated with [Weblate](https://hosted.weblate.org/projects/ns8/).
-
-To setup the translation process:
-
-- add [GitHub Weblate app](https://docs.weblate.org/en/latest/admin/continuous.html#github-setup) to your repository
-- add your repository to [hosted.weblate.org](https://hosted.weblate.org) or ask a NethServer developer to add it to ns8 Weblate project
+The UI is translated into English, French, Italian, German, Spanish, Portuguese and Basque, in
+`ui/public/i18n/<lang>/translation.json`. This README is translated into French, Spanish,
+Italian and German, in `README.<lang>.md`.
