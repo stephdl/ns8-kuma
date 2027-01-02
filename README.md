@@ -66,6 +66,17 @@ The module then keeps a notification named "NethServer smarthost" in Uptime Kuma
 Edit the smarthost in NethServer, not this notification in Uptime Kuma: the next sync overwrites it.
 Other notifications, for example Telegram, are added from the Uptime Kuma web page and are never touched.
 
+### CrowdSec
+
+CrowdSec can ban the addresses that try to guess a password of Uptime Kuma. This is not active by default.
+
+Install the CrowdSec module on the same node, open its Collections page and enable
+`timokoessler/uptime-kuma`. CrowdSec ignores private addresses by default, so a test from the local
+network does not trigger a ban.
+
+CrowdSec needs the real client address in the logs. The module turns on the "Trust Proxy" setting of
+Uptime Kuma at each start for this reason, do not turn it off.
+
 ## Backup, restore and clone
 
 The backup saves `state/database.env`, the `kuma-data` volume and a `mariadb-dump` of the database
