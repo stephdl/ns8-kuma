@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+
+#
+# Copyright (C) 2026 Nethesis S.r.l.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+
+# Make Uptime Kuma log the client IP sent by Traefik. CrowdSec needs it to ban the right host.
+
+from kuma import sql
+
+try:
+    sql("INSERT INTO setting (`key`, value, type) VALUES ('trustProxy', 'true', 'general')"
+        " ON DUPLICATE KEY UPDATE value = 'true', type = 'general';")
+except RuntimeError as ex:
+    # Uptime Kuma creates its tables on first start, configure-module runs this again after it
+    if "doesn't exist" not in str(ex):
+        raise
