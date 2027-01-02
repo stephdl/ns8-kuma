@@ -13,6 +13,6 @@ try:
     sql("INSERT INTO setting (`key`, value, type) VALUES ('trustProxy', 'true', 'general')"
         " ON DUPLICATE KEY UPDATE value = 'true', type = 'general';")
 except RuntimeError as ex:
-    # Uptime Kuma creates its tables on first start, configure-module runs this again after it
+    # Uptime Kuma creates its tables on first start, configure-module then restarts it
     if "doesn't exist" not in str(ex):
         raise

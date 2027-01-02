@@ -1,14 +1,15 @@
-#!/bin/bash
+#!/usr/bin/env python3
 
 #
 # Copyright (C) 2026 Nethesis S.r.l.
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 
-set -e
+import agent
+from kuma import need_setup, sql
 
-exec 1>&2
+agent.assert_exp(need_setup(timeout=180) is not None, "Uptime Kuma is not reachable")
 
-# On a new install, the settings table exists only once the server is up
-kuma-admin need-setup 180
-trust-proxy
+# On a new install the settings table did not exist at start. Restart to set it: Uptime Kuma caches the old value.
+if not sql("SELECT value FROM setting WHERE `key` = 'trustProxy';"):
+    agent.run_helper("systemctl", "--user", "restart", "kuma-app.service").check_returncode()
