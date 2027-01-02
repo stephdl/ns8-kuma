@@ -104,7 +104,7 @@ Check if kuma works as expected
     Should Match Regexp    ${code}    ^30[178]$
 
 Check the logs suit the CrowdSec parser
-    ${value} =    SQL    select value from setting where type='general' and value='true' and \`key\`='trustProxy'
+    ${value} =    SQL    select value from setting where setting.key='trustProxy'
     Should Be Equal    ${value}    true
     ${rc} =    Execute Command    journalctl _UID=$(id -u ${module_id}) -t uptime-kuma | grep -q "INFO:"
     ...    return_rc=True  return_stdout=False
