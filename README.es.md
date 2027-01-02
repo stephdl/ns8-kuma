@@ -76,6 +76,18 @@ Edite el smarthost en NethServer, no esta notificación en Uptime Kuma: la sigui
 la sobrescribe. Las demás notificaciones, por ejemplo Telegram, se añaden desde la página web de
 Uptime Kuma y nunca se tocan.
 
+### CrowdSec
+
+CrowdSec puede bloquear las direcciones que intentan adivinar una contraseña de Uptime Kuma. No está
+activo de forma predeterminada.
+
+Instale el módulo CrowdSec en el mismo nodo, abra su página Collections y active
+`timokoessler/uptime-kuma` (botón "Enable"). CrowdSec ignora las direcciones privadas de forma
+predeterminada, por lo que una prueba desde la red local no provoca ningún bloqueo.
+
+CrowdSec necesita la dirección real del cliente en los registros. Por eso el módulo activa el ajuste
+"Proxy de Confianza" de Uptime Kuma en cada arranque. No lo desactive.
+
 ## Copia de seguridad, restauración y clonación
 
 La copia de seguridad guarda `state/database.env`, el volumen `kuma-data` y un `mariadb-dump` de la
