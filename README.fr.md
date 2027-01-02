@@ -76,6 +76,18 @@ synchronisation l'écrase.
 Les autres notifications, par exemple Telegram, s'ajoutent depuis la page web d'Uptime Kuma et ne sont
 jamais modifiées.
 
+### CrowdSec
+
+CrowdSec peut bannir les adresses qui tentent de deviner un mot de passe d'Uptime Kuma. Ce n'est pas
+actif par défaut.
+
+Installez le module CrowdSec sur le même nœud, ouvrez sa page Collections et activez
+`timokoessler/uptime-kuma` (bouton « Enable »). CrowdSec ignore les adresses privées par défaut : un
+test depuis le réseau local ne déclenche donc pas de bannissement.
+
+CrowdSec a besoin de la vraie adresse du client dans les logs. Pour cela, le module active le réglage
+« Proxy de confiance » d'Uptime Kuma à chaque démarrage. Ne le désactivez pas.
+
 ## Sauvegarde, restauration et clonage
 
 La sauvegarde enregistre `state/database.env`, le volume `kuma-data` et un `mariadb-dump` de la base de
